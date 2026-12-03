@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДВЕНАДЦАТЬ — кофейня, Красноярск</title>
+<meta name="description" content="Кофейня на Тимирязева: обжарка, фильтр, эспрессо, завтраки. Работаем с 7 утра.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F2EC;
+  --ink:#151412;
+  --surface:#EAE4D9;
+  --espresso:#4A342A;
+  --tomato:#D9452B;
+  --grid:rgba(21,20,18,.13);
+  --head:'Space Grotesk',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--head);font-size:17px;line-height:1.6;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+
+/* шапка-борд */
+header{
+  border-bottom:2px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 0;gap:16px;flex-wrap:wrap;
+}
+.logo{
+  font-weight:700;font-size:19px;letter-spacing:.02em;text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.logo::before{content:"";width:13px;height:13px;background:var(--tomato);border-radius:50%}
+header nav{display:flex;gap:22px;flex-wrap:wrap}
+header nav a{
+  text-decoration:none;font-family:var(--mono);font-size:12px;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+header nav a:hover{color:var(--tomato)}
+
+/* ГЕРОЙ: меню-борд */
+.hero{
+  display:grid;gap:clamp(28px,4vw,56px);
+  padding:clamp(36px,6vw,72px) 0;
+  border-bottom:2px solid var(--ink);
+  align-items:start;
+}
+@media(min-width:920px){.hero{grid-template-columns:1.05fr .95fr}}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);padding:6px 12px;margin-bottom:24px;
+}
+h1{
+  font-family:var(--head);font-weight:700;
+  font-size:clamp(2.6rem,6.6vw,5.2rem);
+  line-height:.92;letter-spacing:-.035em;margin:0 0 26px;
+}
+h1 em{font-style:normal;color:var(--tomato)}
+.hero p{max-width:26em;margin:0 0 12px;color:#4a453f}
+.hero .lead{color:var(--ink);font-size:18px}
+.hero__btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.b{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 26px;text-decoration:none;font-weight:500;font-size:15px;
+  border:2px solid var(--ink);transition:.2s;min-height:48px;
+}
+.b--dark{background:var(--ink);color:var(--bg)}
+.b--dark:hover{background:var(--tomato);border-color:var(--tomato)}
+.b--line:hover{background:var(--ink);color:var(--bg)}
+
+/* борд-прайс */
+.board{
+  background:var(--ink);color:#F5F2EC;padding:clamp(22px,3vw,34px);
+  border-radius:2px;
+}
+.board__head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:#A79E92;
+  border-bottom:1px solid #3a362f;padding-bottom:12px;margin-bottom:16px;
+}
+.board__row{
+  display:grid;grid-template-columns:1fr auto;gap:8px 14px;
+  padding:11px 0;border-bottom:1px dashed #3a362f;align-items:baseline;
+}
+.board__row:last-child{border-bottom:0}
+.board__row dt{font-weight:500;font-size:16px;margin:0}
+.board__row dd{
+  margin:0;font-family:var(--mono);font-size:15px;
+  font-variant-numeric:tabular-nums;color:#fff;
+}
+.board__row small{
+  grid-column:1/-1;font-size:12.5px;color:#A79E92;line-height:1.45;margin-top:-4px;
+}
+.board__note{font-family:var(--mono);font-size:11px;color:#A79E92;margin:16px 0 0;letter-spacing:.04em}
+
+/* ПОЛОСА ЦИФР */
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:var(--grid);border-bottom:2px solid var(--ink);
+}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--bg);padding:clamp(18px,3vw,28px) clamp(14px,2vw,22px)}
+.stat b{display:block;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7268;display:block;margin-top:8px}
+
+/* МЕНЮ-СЕТКА */
+.menu{padding:clamp(46px,7vw,84px) 0;border-bottom:2px solid var(--ink)}
+.menu__top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,40px)}
+h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin:0}
+.menu__top span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a7268}
+.cards{display:grid;gap:clamp(12px,2vw,18px)}
+@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{
+  border:2px solid var(--ink);padding:clamp(18px,2.4vw,24px);
+  display:flex;flex-direction:column;gap:10px;background:var(--bg);
+  transition:.22s;
+}
+.card:hover{background:var(--surface);transform:translateY(-3px)}
+.card__k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--tomato);
+}
+.card h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;font-size:14.5px;color:#5c554c;line-height:1.5;flex:1}
+.card__p{
+  font-family:var(--mono);font-size:16px;font-weight:700;
+  border-top:2px solid var(--ink);padding-top:10px;margin-top:4px;
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.card__p em{font-style:normal;font-family:var(--head);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a7268}
+
+/* ФОТО-БЛОК */
+.photo{
+  display:grid;gap:0;border-bottom:2px solid var(--ink);
+}
+@media(min-width:880px){.photo{grid-template-columns:1fr 1fr}}
+.photo img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.photo__side{
+  padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px;
+  background:var(--surface);
+}
+.photo__side h3{margin:0;font-size:clamp(1.4rem,2.8vw,2rem);letter-spacing:-.02em;line-height:1.15}
+.photo__side p{margin:0;color:#4a453f;font-size:15.5px;max-width:32em}
+
+/* ГДЕ МЫ */
+.where{
+  padding:clamp(46px,7vw,84px) 0;display:grid;gap:clamp(24px,4vw,52px);
+  border-bottom:2px solid var(--ink);
+}
+@media(min-width:860px){.where{grid-template-columns:1fr 1fr}}
+.where h2{margin:0 0 20px}
+.info{margin:0}
+.info div{
+  display:grid;grid-template-columns:110px 1fr;gap:14px;
+  padding:13px 0;border-bottom:1px solid var(--grid);font-size:15.5px;
+}
+.info dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7268;padding-top:3px}
+.info dd{margin:0}
+.info a{text-decoration:none;border-bottom:2px solid var(--tomato)}
+.hours{display:grid;gap:0;margin:0;border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--grid);font-size:15px}
+.hours .today{font-weight:700}
+.hours span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+footer{
+  padding:26px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a7268;
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="#top">Двенадцать</a>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#where">Найти</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div>
+      <span class="tag">Кофейня · Красноярск</span>
+      <h1>Кофе<br>с <em>7 утра</em><br>и до последнего</h1>
+      <p class="lead">Своя обжарка, две кофемолки и завтраки, которые не стыдно есть стоя.</p>
+      <p>Обжариваем сами по вторникам. Каждый месяц — новый сорт на фильтре, старый уходит в историю. Спрашивайте бариста, что сегодня интересного.</p>
+      <div class="hero__btns">
+        <a class="b b--dark" href="tel:+79232756772">Позвонить</a>
+        <a class="b b--line" href="#menu">Смотреть меню</a>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="board__head"><span>Сегодня в баре</span><span>с 7:00</span></div>
+      <dl style="margin:0">
+        <div class="board__row"><dt>Эспрессо</dt><dd>120 ₽</dd></div>
+        <div class="board__row"><dt>Капучино 250 мл</dt><dd>190 ₽</dd></div>
+        <div class="board__row"><dt>Флэт уайт</dt><dd>210 ₽</dd></div>
+        <div class="board__row"><dt>Фильтр V60</dt><dd>240 ₽</dd><small>Кения, ягоды и чай</small></div>
+        <div class="board__row"><dt>Колд брю</dt><dd>220 ₽</dd><small>Настаиваем 16 часов</small></div>
+      </dl>
+      <p class="board__note">Молоко: обычное, безлактозное, овсяное +30 ₽</p>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b>7:00</b><span>открываемся</span></div>
+    <div class="stat"><b>12</b><span>сортов в год</span></div>
+    <div class="stat"><b>2</b><span>кофемолки</span></div>
+    <div class="stat"><b>0</b><span>сиропов</span></div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu__top">
+      <h2>Что берут чаще всего</h2>
+      <span>Цены без учёта добавок</span>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="card__k">01 / классика</span>
+        <h3>Капучино</h3>
+        <p>Плотное молоко, ровная пенка, без сахара по умолчанию. Наш базовый напиток.</p>
+        <div class="card__p">190 ₽<em>250 мл</em></div>
+      </article>
+      <article class="card">
+        <span class="card__k">02 / фильтр</span>
+        <h3>V60 сезонный</h3>
+        <p>Светлая обжарка, ягодная кислотность. Меняем сорт каждый месяц.</p>
+        <div class="card__p">240 ₽<em>300 мл</em></div>
+      </article>
+      <article class="card">
+        <span class="card__k">03 / холодное</span>
+        <h3>Колд брю</h3>
+        <p>Настаиваем 16 часов, подаём со льдом. Мягкий, без горечи.</p>
+        <div class="card__p">220 ₽<em>400 мл</em></div>
+      </article>
+      <article class="card">
+        <span class="card__k">04 / завтрак</span>
+        <h3>Круассан с миндалём</h3>
+        <p>Печём сами каждое утро. Разбирают к десяти.</p>
+        <div class="card__p">180 ₽<em>шт.</em></div>
+      </article>
+      <article class="card">
+        <span class="card__k">05 / завтрак</span>
+        <h3>Тост с авокадо</h3>
+        <p>Ржаной хлеб, авокадо, яйцо пашот, перец. С 8 до 12.</p>
+        <div class="card__p">390 ₽<em>порция</em></div>
+      </article>
+      <article class="card">
+        <span class="card__k">06 / домой</span>
+        <h3>Зерно в пачке</h3>
+        <p>Свежая обжарка, 250 г. Подберём помол под вашу технику.</p>
+        <div class="card__p">650 ₽<em>250 г</em></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="photo">
+    <img src="img/c1.jpg" alt="Интерьер кофейни «Двенадцать»" width="1400" height="933" loading="lazy">
+    <div class="photo__side" id="about">
+      <h3>Кофейня без сиропов</h3>
+      <p>Мы не продаём десерты в стакане. Если нужен вкус — он будет от зерна, помола и воды, а не от полки с ароматизаторами.</p>
+      <p>Два бариста, одна обжарка, честный вес. Молоко меняем на овсяное без вопросов, за это не доплачивают в счёте, только в цене.</p>
+    </div>
+  </section>
+
+  <section class="where" id="where">
+    <div>
+      <h2>Забегайте</h2>
+      <dl class="info">
+        <div><dt>Адрес</dt><dd>Тимирязева, 1Б<br>Красноярск</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+79232756772">+7 923 275-67-72</a></dd></div>
+        <div><dt>Мессенджер</dt><dd><a href="https://vk.com/" target="_blank" rel="noopener">Написать в ВК</a></dd></div>
+        <div><dt>Зерно</dt><dd>Самовывоз и доставка по городу</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2 style="font-size:clamp(1.2rem,2.4vw,1.6rem);margin-bottom:16px">Часы работы</h2>
+      <div class="hours">
+        <div><span>Пн–Пт</span><span>07:00 – 21:00</span></div>
+        <div class="today"><span>Сб–Вс</span><span>08:00 – 22:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Кофейня «Двенадцать»</span>
+    <span>Красноярск, Тимирязева 1Б</span>
+    <span>2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
