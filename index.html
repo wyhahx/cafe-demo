@@ -3,309 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ДВЕНАДЦАТЬ — кофейня, Красноярск</title>
-<meta name="description" content="Кофейня на Тимирязева: обжарка, фильтр, эспрессо, завтраки. Работаем с 7 утра.">
+<title>ДВЕНАДЦАТЬ — кофейня на Тимирязева, Красноярск</title>
+<meta name="description" content="Кофейня с 7 утра на Тимирязева: своя обжарка, V60, эспрессо и завтраки. Красноярск.">
+<meta name="theme-color" content="#14110D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F5F2EC;
-  --ink:#151412;
-  --surface:#EAE4D9;
-  --espresso:#4A342A;
-  --tomato:#D9452B;
-  --grid:rgba(21,20,18,.13);
-  --head:'Space Grotesk',system-ui,sans-serif;
-  --mono:'Space Mono',ui-monospace,monospace;
+  --bg:#14110D;
+  --bg2:#1C1813;
+  --cream:#F3ECE1;
+  --cream2:#E4D9C8;
+  --muted:#9B8F7E;
+  --amber:#E39B3D;
+  --amber2:#F0B45C;
+  --line:#2E2820;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Bricolage Grotesque',system-ui,sans-serif;
+  --gut:clamp(18px,4.4vw,72px);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--head);font-size:17px;line-height:1.6;
+  background:var(--bg);color:var(--cream);font-family:var(--sans);
+  font-weight:300;font-size:clamp(15.5px,1.05vw,17px);line-height:1.65;
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
-img{display:block;max-width:100%}
-a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:#14110D}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px}
 
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+/* ===== NAV ===== */
+.nav{position:fixed;inset:0 0 auto 0;z-index:90;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:20px var(--gut);transition:.5s var(--ease)}
+.nav.on{background:rgba(20,17,13,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:13px;padding-bottom:13px}
+.mark{font-family:var(--serif);font-size:clamp(20px,1.6vw,23px);letter-spacing:-.01em;display:flex;align-items:center;gap:11px}
+.mark i{width:8px;height:8px;border-radius:50%;background:var(--amber);display:block;flex:0 0 8px;
+  box-shadow:0 0 0 0 rgba(227,155,61,.8);animation:pulse 3.2s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(227,155,61,.55)}
+  70%{box-shadow:0 0 0 9px rgba(227,155,61,0)}
+  100%{box-shadow:0 0 0 0 rgba(227,155,61,0)}
+}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-size:13.5px;color:var(--muted);transition:.3s;padding:6px 0;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--amber);transition:width .35s var(--ease)}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.tel{font-size:14px;letter-spacing:.02em;white-space:nowrap;color:var(--cream2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 27px;
+  border-radius:999px;font-size:14px;font-weight:500;font-family:var(--sans);transition:.35s var(--ease);
+  border:1px solid transparent;cursor:pointer}
+.btn-fill{background:var(--amber);color:#14110D}
+.btn-fill:hover{background:var(--amber2);transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--cream)}
+.btn-line:hover{border-color:var(--cream);background:var(--cream);color:var(--bg)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{width:22px;height:1.5px;background:var(--cream);display:block;transition:.3s}
 
-/* шапка-борд */
-header{
-  border-bottom:2px solid var(--ink);
-  display:flex;justify-content:space-between;align-items:center;
-  padding:18px 0;gap:16px;flex-wrap:wrap;
-}
-.logo{
-  font-weight:700;font-size:19px;letter-spacing:.02em;text-decoration:none;
-  display:flex;align-items:center;gap:10px;
-}
-.logo::before{content:"";width:13px;height:13px;background:var(--tomato);border-radius:50%}
-header nav{display:flex;gap:22px;flex-wrap:wrap}
-header nav a{
-  text-decoration:none;font-family:var(--mono);font-size:12px;
-  text-transform:uppercase;letter-spacing:.08em;
-}
-header nav a:hover{color:var(--tomato)}
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+  padding-bottom:clamp(38px,7vh,76px)}
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);
+  animation:kenburns 22s ease-out forwards}
+@keyframes kenburns{to{transform:scale(1)}}
+.hero-photo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,17,13,.62) 0%,rgba(20,17,13,.18) 38%,rgba(20,17,13,.92) 100%)}
+.hero-photo::before{content:'';position:absolute;inset:0;z-index:1;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);opacity:.5;pointer-events:none}
+.hero-in{position:relative;z-index:3;width:100%;padding:0 var(--gut)}
+.eyebrow{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);
+  display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.eyebrow::before{content:'';width:38px;height:1px;background:var(--amber)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,8.2vw,124px);line-height:.94;
+  letter-spacing:-.035em;max-width:16ch}
+h1 em{font-style:italic;color:var(--amber)}
+.hero-lede{margin-top:26px;max-width:44ch;font-size:clamp(15.5px,1.3vw,18.5px);line-height:1.55;color:var(--cream2)}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:clamp(22px,4.4vw,60px);margin-top:clamp(30px,5.4vh,54px);
+  padding-top:24px;border-top:1px solid rgba(243,236,225,.18)}
+.fact span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(19px,2vw,26px);letter-spacing:-.01em}
 
-/* ГЕРОЙ: меню-борд */
-.hero{
-  display:grid;gap:clamp(28px,4vw,56px);
-  padding:clamp(36px,6vw,72px) 0;
-  border-bottom:2px solid var(--ink);
-  align-items:start;
-}
-@media(min-width:920px){.hero{grid-template-columns:1.05fr .95fr}}
-.tag{
-  display:inline-block;font-family:var(--mono);font-size:11px;
-  letter-spacing:.14em;text-transform:uppercase;
-  background:var(--ink);color:var(--bg);padding:6px 12px;margin-bottom:24px;
-}
-h1{
-  font-family:var(--head);font-weight:700;
-  font-size:clamp(2.6rem,6.6vw,5.2rem);
-  line-height:.92;letter-spacing:-.035em;margin:0 0 26px;
-}
-h1 em{font-style:normal;color:var(--tomato)}
-.hero p{max-width:26em;margin:0 0 12px;color:#4a453f}
-.hero .lead{color:var(--ink);font-size:18px}
-.hero__btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.b{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:14px 26px;text-decoration:none;font-weight:500;font-size:15px;
-  border:2px solid var(--ink);transition:.2s;min-height:48px;
-}
-.b--dark{background:var(--ink);color:var(--bg)}
-.b--dark:hover{background:var(--tomato);border-color:var(--tomato)}
-.b--line:hover{background:var(--ink);color:var(--bg)}
+/* ===== SECTIONS ===== */
+.sec{padding:clamp(62px,9vw,124px) var(--gut)}
+.head{margin-bottom:clamp(28px,4.4vw,48px);max-width:60ch}
+.lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);
+  display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.lbl::before{content:'';width:30px;height:1px;background:var(--amber)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,62px);line-height:1.02;letter-spacing:-.03em}
+h2 em{font-style:italic;color:var(--amber)}
+.head p{margin-top:16px;color:var(--muted);max-width:52ch;font-weight:300}
 
-/* борд-прайс */
-.board{
-  background:var(--ink);color:#F5F2EC;padding:clamp(22px,3vw,34px);
-  border-radius:2px;
-}
-.board__head{
-  display:flex;justify-content:space-between;align-items:baseline;
-  font-family:var(--mono);font-size:11px;letter-spacing:.16em;
-  text-transform:uppercase;color:#A79E92;
-  border-bottom:1px solid #3a362f;padding-bottom:12px;margin-bottom:16px;
-}
-.board__row{
-  display:grid;grid-template-columns:1fr auto;gap:8px 14px;
-  padding:11px 0;border-bottom:1px dashed #3a362f;align-items:baseline;
-}
-.board__row:last-child{border-bottom:0}
-.board__row dt{font-weight:500;font-size:16px;margin:0}
-.board__row dd{
-  margin:0;font-family:var(--mono);font-size:15px;
-  font-variant-numeric:tabular-nums;color:#fff;
-}
-.board__row small{
-  grid-column:1/-1;font-size:12.5px;color:#A79E92;line-height:1.45;margin-top:-4px;
-}
-.board__note{font-family:var(--mono);font-size:11px;color:#A79E92;margin:16px 0 0;letter-spacing:.04em}
+/* ===== МАРКИЗА ===== */
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 0;background:var(--bg2)}
+.ticker-track{display:flex;gap:44px;width:max-content;animation:marquee 34s linear infinite}
+.ticker-track span{font-family:var(--serif);font-size:clamp(20px,2.4vw,30px);white-space:nowrap;
+  display:flex;align-items:center;gap:44px;color:var(--cream2)}
+.ticker-track span::after{content:'✦';color:var(--amber);font-size:.6em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
 
-/* ПОЛОСА ЦИФР */
-.stats{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
-  background:var(--grid);border-bottom:2px solid var(--ink);
-}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--bg);padding:clamp(18px,3vw,28px) clamp(14px,2vw,22px)}
-.stat b{display:block;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1}
-.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7268;display:block;margin-top:8px}
+/* ===== МЕНЮ ===== */
+.menu-list{border-top:1px solid var(--line)}
+.mi{display:grid;grid-template-columns:1fr auto;gap:8px 26px;align-items:baseline;
+  padding:clamp(20px,2.6vw,30px) 0;border-bottom:1px solid var(--line);
+  transition:padding .4s var(--ease),background .4s var(--ease)}
+.mi:hover{background:linear-gradient(90deg,rgba(227,155,61,.06),transparent);padding-left:14px}
+.mi h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.015em;line-height:1.15}
+.mi small{display:block;font-family:var(--sans);font-weight:300;font-size:13.5px;color:var(--muted);margin-top:6px;letter-spacing:0}
+.mi b{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.1vw,27px);
+  color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* МЕНЮ-СЕТКА */
-.menu{padding:clamp(46px,7vw,84px) 0;border-bottom:2px solid var(--ink)}
-.menu__top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,40px)}
-h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin:0}
-.menu__top span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a7268}
-.cards{display:grid;gap:clamp(12px,2vw,18px)}
-@media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
-.card{
-  border:2px solid var(--ink);padding:clamp(18px,2.4vw,24px);
-  display:flex;flex-direction:column;gap:10px;background:var(--bg);
-  transition:.22s;
-}
-.card:hover{background:var(--surface);transform:translateY(-3px)}
-.card__k{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--tomato);
-}
-.card h3{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-.card p{margin:0;font-size:14.5px;color:#5c554c;line-height:1.5;flex:1}
-.card__p{
-  font-family:var(--mono);font-size:16px;font-weight:700;
-  border-top:2px solid var(--ink);padding-top:10px;margin-top:4px;
-  display:flex;justify-content:space-between;align-items:baseline;
-}
-.card__p em{font-style:normal;font-family:var(--head);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a7268}
+/* ===== ГАЛЕРЕЯ ===== */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.4vw,18px)}
+.gal figure{position:relative;overflow:hidden;border-radius:4px;background:var(--bg2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,17,13,.85));
+  opacity:0;transition:opacity .5s var(--ease)}
+.gal figure:hover::after{opacity:1}
+.gal figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;
+  font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);
+  opacity:0;transform:translateY(8px);transition:.45s var(--ease)}
+.gal figure:hover figcaption{opacity:1;transform:none}
+.g1{grid-column:span 7;aspect-ratio:16/11}
+.g2{grid-column:span 5;aspect-ratio:4/5}
+.g3{grid-column:span 4;aspect-ratio:1/1}
+.g4{grid-column:span 8;aspect-ratio:16/9}
 
-/* ФОТО-БЛОК */
-.photo{
-  display:grid;gap:0;border-bottom:2px solid var(--ink);
-}
-@media(min-width:880px){.photo{grid-template-columns:1fr 1fr}}
-.photo img{width:100%;height:100%;min-height:320px;object-fit:cover}
-.photo__side{
-  padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px;
-  background:var(--surface);
-}
-.photo__side h3{margin:0;font-size:clamp(1.4rem,2.8vw,2rem);letter-spacing:-.02em;line-height:1.15}
-.photo__side p{margin:0;color:#4a453f;font-size:15.5px;max-width:32em}
+/* ===== О НАС / СПЛИТ ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.6vw,68px);align-items:center}
+.split-img{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5}
+.split-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.split-img:hover img{transform:scale(1.05)}
+.split-img::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(160deg,rgba(20,17,13,.35),transparent 55%)}
+.badge{position:absolute;z-index:2;right:-14px;bottom:26px;background:var(--amber);color:#14110D;
+  padding:16px 20px;border-radius:2px;max-width:190px}
+.badge b{font-family:var(--serif);font-size:30px;display:block;line-height:1}
+.badge span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:5px;font-weight:500}
+.split ul{list-style:none;margin-top:26px;display:grid;gap:15px}
+.split li{display:flex;gap:13px;font-size:15px;line-height:1.55;color:var(--cream2)}
+.split li::before{content:'';flex:0 0 6px;width:6px;height:6px;border-radius:50%;
+  background:var(--amber);margin-top:9px}
+.split p{margin-top:18px;color:var(--muted);max-width:46ch}
 
-/* ГДЕ МЫ */
-.where{
-  padding:clamp(46px,7vw,84px) 0;display:grid;gap:clamp(24px,4vw,52px);
-  border-bottom:2px solid var(--ink);
-}
-@media(min-width:860px){.where{grid-template-columns:1fr 1fr}}
-.where h2{margin:0 0 20px}
-.info{margin:0}
-.info div{
-  display:grid;grid-template-columns:110px 1fr;gap:14px;
-  padding:13px 0;border-bottom:1px solid var(--grid);font-size:15.5px;
-}
-.info dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7a7268;padding-top:3px}
-.info dd{margin:0}
-.info a{text-decoration:none;border-bottom:2px solid var(--tomato)}
-.hours{display:grid;gap:0;margin:0;border-top:2px solid var(--ink)}
-.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--grid);font-size:15px}
-.hours .today{font-weight:700}
-.hours span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* ===== ЧИСЛА ===== */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.num{background:var(--bg);padding:clamp(26px,4vw,46px) clamp(16px,2.4vw,30px);transition:background .4s}
+.num:hover{background:var(--bg2)}
+.num b{display:block;font-family:var(--serif);font-size:clamp(38px,5vw,66px);line-height:1;
+  color:var(--amber);letter-spacing:-.03em}
+.num span{display:block;margin-top:11px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-footer{
-  padding:26px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a7268;
+/* ===== БРОНИРОВАНИЕ ===== */
+.book{background:var(--bg2);position:relative;overflow:hidden}
+.book::before{content:'';position:absolute;width:70vw;height:70vw;right:-25vw;top:-25vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(227,155,61,.13),transparent 62%);pointer-events:none}
+.book-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.6vw,64px);align-items:center}
+.hours{list-style:none;border-top:1px solid var(--line);margin-top:28px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours li span:last-child{font-variant-numeric:tabular-nums;color:var(--cream2)}
+.hours li.today{color:var(--amber)}
+.hours li.today span:last-child{color:var(--amber)}
+.hours li.today span:first-child::after{content:' · сегодня';font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--amber);opacity:.8}
+.form{display:grid;gap:12px;margin-top:22px}
+.form input,.form select{width:100%;min-height:52px;padding:0 18px;background:var(--bg);color:var(--cream);
+  border:1px solid var(--line);border-radius:2px;font-family:var(--sans);font-size:15px;font-weight:300;transition:.3s}
+.form input:focus,.form select:focus{outline:0;border-color:var(--amber)}
+.form input::placeholder{color:#6B6154}
+.form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 24px,calc(100% - 16px) 24px;background-size:6px 6px;background-repeat:no-repeat}
+.form .btn{width:100%;margin-top:6px}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:4px}
+.thanks{display:none;padding:22px;border:1px solid var(--amber);border-radius:2px;color:var(--amber);font-size:15px}
+.thanks.on{display:block}
+.form.off{display:none}
+
+/* ===== ФИНАЛ ===== */
+.final{position:relative;overflow:hidden;padding:clamp(80px,13vw,170px) var(--gut);text-align:center}
+.final-bg{position:absolute;inset:0;z-index:0}
+.final-bg img{width:100%;height:100%;object-fit:cover}
+.final-bg::after{content:'';position:absolute;inset:0;background:rgba(20,17,13,.78)}
+.final-in{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.final h2{font-size:clamp(34px,6vw,76px)}
+.final p{margin-top:18px;color:var(--cream2);max-width:44ch;margin-left:auto;margin-right:auto}
+.final-acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+
+/* ===== FOOTER ===== */
+.foot{padding:34px var(--gut);border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot b{color:var(--cream);font-family:var(--serif);font-weight:400;font-size:17px}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ===== АДАПТИВ ===== */
+@media(max-width:1000px){
+  .split,.book-in{grid-template-columns:1fr}
+  .split-img{order:-1;aspect-ratio:4/3}
+  .gal{grid-template-columns:repeat(6,1fr)}
+  .g1{grid-column:span 6;aspect-ratio:16/10}
+  .g2{grid-column:span 3;aspect-ratio:4/5}
+  .g3{grid-column:span 3;aspect-ratio:1/1}
+  .g4{grid-column:span 6;aspect-ratio:16/9}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:780px){
+  .nav-links,.nav .btn{display:none}
+  .burger{display:flex}
+  .nav-links.open{display:flex;position:fixed;inset:66px 0 auto 0;flex-direction:column;gap:2px;
+    background:var(--bg);padding:18px var(--gut) 26px;border-bottom:1px solid var(--line);z-index:85}
+  .hero{min-height:94svh}
+  .hero-acts .btn{flex:1 1 100%}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .mi{grid-template-columns:1fr auto;gap:4px 16px}
+  .badge{right:10px;bottom:10px;padding:12px 15px}
+  .badge b{font-size:24px}
+  .foot{flex-direction:column;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .hero-photo img{animation:none;transform:none}
+  .ticker-track{animation:none}
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <a class="logo" href="#top">Двенадцать</a>
-    <nav>
-      <a href="#menu">Меню</a>
-      <a href="#about">О нас</a>
-      <a href="#where">Найти</a>
-    </nav>
-  </header>
+<header class="nav" id="nav">
+  <a class="mark" href="#top"><i></i>Двенадцать</a>
+  <nav aria-label="Навигация">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#space">Кофейня</a></li>
+      <li><a href="#book">Бронь</a></li>
+      <li><a href="#where">Адрес</a></li>
+    </ul>
+  </nav>
+  <a class="tel" href="tel:+79232756772">+7 923 275-67-72</a>
+  <a class="btn btn-fill" href="#book">Забронировать</a>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+</header>
 
-  <section class="hero" id="top">
-    <div>
-      <span class="tag">Кофейня · Красноярск</span>
-      <h1>Кофе<br>с <em>7 утра</em><br>и до последнего</h1>
-      <p class="lead">Своя обжарка, две кофемолки и завтраки, которые не стыдно есть стоя.</p>
-      <p>Обжариваем сами по вторникам. Каждый месяц — новый сорт на фильтре, старый уходит в историю. Спрашивайте бариста, что сегодня интересного.</p>
-      <div class="hero__btns">
-        <a class="b b--dark" href="tel:+79232756772">Позвонить</a>
-        <a class="b b--line" href="#menu">Смотреть меню</a>
-      </div>
+<main>
+
+<section class="hero" id="top">
+  <div class="hero-photo">
+    <img src="img/hero-bar.jpg" alt="Барная стойка кофейни Двенадцать" width="1400" height="933" fetchpriority="high">
+  </div>
+  <div class="hero-in">
+    <div class="eyebrow">Кофейня · Тимирязева 1Б · Красноярск</div>
+    <h1>Кофе с семи<br><em>до последнего</em></h1>
+    <p class="hero-lede">Своя обжарка, две кофемолки и завтраки, которые не стыдно есть стоя. Открываемся в 7:00, пока город ещё спит.</p>
+    <div class="hero-acts">
+      <a class="btn btn-fill" href="#menu">Смотреть меню</a>
+      <a class="btn btn-line" href="#book">Забронировать</a>
     </div>
-
-    <div class="board">
-      <div class="board__head"><span>Сегодня в баре</span><span>с 7:00</span></div>
-      <dl style="margin:0">
-        <div class="board__row"><dt>Эспрессо</dt><dd>120 ₽</dd></div>
-        <div class="board__row"><dt>Капучино 250 мл</dt><dd>190 ₽</dd></div>
-        <div class="board__row"><dt>Флэт уайт</dt><dd>210 ₽</dd></div>
-        <div class="board__row"><dt>Фильтр V60</dt><dd>240 ₽</dd><small>Кения, ягоды и чай</small></div>
-        <div class="board__row"><dt>Колд брю</dt><dd>220 ₽</dd><small>Настаиваем 16 часов</small></div>
-      </dl>
-      <p class="board__note">Молоко: обычное, безлактозное, овсяное +30 ₽</p>
+    <div class="hero-facts">
+      <div class="fact"><span>Открываемся</span><b>7:00</b></div>
+      <div class="fact"><span>Сортов в год</span><b>12</b></div>
+      <div class="fact"><span>Сиропов</span><b>0</b></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="stats">
-    <div class="stat"><b>7:00</b><span>открываемся</span></div>
-    <div class="stat"><b>12</b><span>сортов в год</span></div>
-    <div class="stat"><b>2</b><span>кофемолки</span></div>
-    <div class="stat"><b>0</b><span>сиропов</span></div>
-  </section>
-
-  <section class="menu" id="menu">
-    <div class="menu__top">
-      <h2>Что берут чаще всего</h2>
-      <span>Цены без учёта добавок</span>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <span class="card__k">01 / классика</span>
-        <h3>Капучино</h3>
-        <p>Плотное молоко, ровная пенка, без сахара по умолчанию. Наш базовый напиток.</p>
-        <div class="card__p">190 ₽<em>250 мл</em></div>
-      </article>
-      <article class="card">
-        <span class="card__k">02 / фильтр</span>
-        <h3>V60 сезонный</h3>
-        <p>Светлая обжарка, ягодная кислотность. Меняем сорт каждый месяц.</p>
-        <div class="card__p">240 ₽<em>300 мл</em></div>
-      </article>
-      <article class="card">
-        <span class="card__k">03 / холодное</span>
-        <h3>Колд брю</h3>
-        <p>Настаиваем 16 часов, подаём со льдом. Мягкий, без горечи.</p>
-        <div class="card__p">220 ₽<em>400 мл</em></div>
-      </article>
-      <article class="card">
-        <span class="card__k">04 / завтрак</span>
-        <h3>Круассан с миндалём</h3>
-        <p>Печём сами каждое утро. Разбирают к десяти.</p>
-        <div class="card__p">180 ₽<em>шт.</em></div>
-      </article>
-      <article class="card">
-        <span class="card__k">05 / завтрак</span>
-        <h3>Тост с авокадо</h3>
-        <p>Ржаной хлеб, авокадо, яйцо пашот, перец. С 8 до 12.</p>
-        <div class="card__p">390 ₽<em>порция</em></div>
-      </article>
-      <article class="card">
-        <span class="card__k">06 / домой</span>
-        <h3>Зерно в пачке</h3>
-        <p>Свежая обжарка, 250 г. Подберём помол под вашу технику.</p>
-        <div class="card__p">650 ₽<em>250 г</em></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="photo">
-    <img src="img/c1.jpg" alt="Интерьер кофейни «Двенадцать»" width="1400" height="933" loading="lazy">
-    <div class="photo__side" id="about">
-      <h3>Кофейня без сиропов</h3>
-      <p>Мы не продаём десерты в стакане. Если нужен вкус — он будет от зерна, помола и воды, а не от полки с ароматизаторами.</p>
-      <p>Два бариста, одна обжарка, честный вес. Молоко меняем на овсяное без вопросов, за это не доплачивают в счёте, только в цене.</p>
-    </div>
-  </section>
-
-  <section class="where" id="where">
-    <div>
-      <h2>Забегайте</h2>
-      <dl class="info">
-        <div><dt>Адрес</dt><dd>Тимирязева, 1Б<br>Красноярск</dd></div>
-        <div><dt>Телефон</dt><dd><a href="tel:+79232756772">+7 923 275-67-72</a></dd></div>
-        <div><dt>Мессенджер</dt><dd><a href="https://vk.com/" target="_blank" rel="noopener">Написать в ВК</a></dd></div>
-        <div><dt>Зерно</dt><dd>Самовывоз и доставка по городу</dd></div>
-      </dl>
-    </div>
-    <div>
-      <h2 style="font-size:clamp(1.2rem,2.4vw,1.6rem);margin-bottom:16px">Часы работы</h2>
-      <div class="hours">
-        <div><span>Пн–Пт</span><span>07:00 – 21:00</span></div>
-        <div class="today"><span>Сб–Вс</span><span>08:00 – 22:00</span></div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>Кофейня «Двенадцать»</span>
-    <span>Красноярск, Тимирязева 1Б</span>
-    <span>2026</span>
-  </footer>
-
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Эспрессо 120</span><span>Капучино 190</span><span>Фильтр V60 240</span><span>Колд брю 220</span><span>Круассан 180</span><span>Обжарка по вторникам</span>
+    <span>Эспрессо 120</span><span>Капучино 190</span><span>Фильтр V60 240</span><span>Колд брю 220</span><span>Круассан 180</span><span>Обжарка по вторникам</span>
+  </div>
 </div>
+
+<section class="sec" id="menu">
+  <div class="head rv">
+    <div class="lbl">Меню</div>
+    <h2>То, за чем <em>приходят</em></h2>
+    <p>Цены без учёта добавок. Молоко: обычное, безлактозное или овсяное — плюс 30 ₽.</p>
+  </div>
+  <div class="menu-list">
+    <article class="mi rv"><div><h3>Эспрессо</h3><small>Тёмная обжарка, шот 30 мл</small></div><b>120 ₽</b></article>
+    <article class="mi rv d1"><div><h3>Капучино</h3><small>Плотное молоко, ровная пенка, 250 мл</small></div><b>190 ₽</b></article>
+    <article class="mi rv d1"><div><h3>Флэт уайт</h3><small>Двойной ристретто и мало молока</small></div><b>210 ₽</b></article>
+    <article class="mi rv d2"><div><h3>Фильтр V60</h3><small>Кения, ягоды и чай. Меняем сорт каждый месяц</small></div><b>240 ₽</b></article>
+    <article class="mi rv d2"><div><h3>Колд брю</h3><small>Настаиваем 16 часов, подаём со льдом, 400 мл</small></div><b>220 ₽</b></article>
+    <article class="mi rv d3"><div><h3>Круассан с миндалём</h3><small>Печём сами каждое утро, разбирают к десяти</small></div><b>180 ₽</b></article>
+    <article class="mi rv d3"><div><h3>Тост с авокадо</h3><small>Ржаной хлеб, яйцо пашот, перец. С 8 до 12</small></div><b>390 ₽</b></article>
+    <article class="mi rv d4"><div><h3>Зерно в пачке</h3><small>Свежая обжарка 250 г, помол под вашу технику</small></div><b>650 ₽</b></article>
+  </div>
+</section>
+
+<section class="nums">
+  <div class="num rv"><b>7:00</b><span>открываемся</span></div>
+  <div class="num rv d1"><b>12</b><span>сортов в год</span></div>
+  <div class="num rv d2"><b>2</b><span>кофемолки</span></div>
+  <div class="num rv d3"><b>0</b><span>сиропов</span></div>
+</section>
+
+<section class="sec" id="space">
+  <div class="head rv">
+    <div class="lbl">Внутри</div>
+    <h2>Тёплый свет, <em>честный вес</em></h2>
+    <p>Два бариста, одна обжарка. Меняем молоко на овсяное без вопросов.</p>
+  </div>
+  <div class="gal">
+    <figure class="g1 rv"><img src="img/pour.jpg" alt="Бариста наливает эспрессо" width="1400" height="963" loading="lazy"><figcaption>Эспрессо с ручной настройки</figcaption></figure>
+    <figure class="g2 rv d1"><img src="img/latte.jpg" alt="Латте-арт в чашке" width="1400" height="1750" loading="lazy"><figcaption>Латте-арт</figcaption></figure>
+    <figure class="g3 rv d1"><img src="img/interior.jpg" alt="Интерьер кофейни" width="1400" height="1400" loading="lazy"><figcaption>Зал и окно</figcaption></figure>
+    <figure class="g4 rv d2"><img src="img/hero-bar.jpg" alt="Барная стойка" width="1400" height="788" loading="lazy"><figcaption>Барная стойка</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="split">
+    <div class="split-img rv">
+      <img src="img/interior.jpg" alt="Зал кофейни Двенадцать" width="1400" height="1750" loading="lazy">
+      <div class="badge"><b>12</b><span>сортов в год, не больше</span></div>
+    </div>
+    <div>
+      <div class="lbl rv">О нас</div>
+      <h2 class="rv d1">Кофейня <em>без сиропов</em></h2>
+      <p class="rv d2">Мы не продаём десерты в стакане. Если нужен вкус — он будет от зерна, помола и воды, а не от полки с ароматизаторами.</p>
+      <ul>
+        <li class="rv d1">Обжариваем сами по вторникам</li>
+        <li class="rv d2">Каждый месяц новый сорт на фильтре</li>
+        <li class="rv d3">Спрашивайте бариста, что сегодня интересного</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="book-in">
+    <div>
+      <div class="lbl rv">Бронь</div>
+      <h2 class="rv d1">Забронировать <em>стол</em></h2>
+      <p class="rv d2" style="margin-top:16px;color:var(--muted);max-width:40ch">Оставьте телефон — позвоним и подтвердим время. Или позвоните сами, ответим сразу.</p>
+      <h3 class="rv d2" style="margin-top:34px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Часы работы</h3>
+      <ul class="hours rv d3">
+        <li><span>Пн – Пт</span><span>07:00 – 21:00</span></li>
+        <li class="today"><span>Сб – Вс</span><span>08:00 – 22:00</span></li>
+      </ul>
+    </div>
+    <div class="rv d2">
+      <form class="form" id="bookForm">
+        <input type="text" name="name" placeholder="Как вас зовут" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <select name="time" required>
+          <option value="">На какое время</option>
+          <option>Сегодня, до 12</option>
+          <option>Сегодня, 12–18</option>
+          <option>Сегодня, после 18</option>
+          <option>Завтра, до 12</option>
+          <option>Завтра, после 12</option>
+        </select>
+        <input type="number" name="guests" min="1" max="12" placeholder="Сколько человек" required>
+        <button class="btn btn-fill" type="submit">Отправить заявку</button>
+        <p class="form-note">Нажимая, вы соглашаетесь на обработку данных для брони.</p>
+      </form>
+      <div class="thanks" id="thanks">Спасибо! Перезвоним и подтвердим время. Если срочно — <a href="tel:+79232756772" style="color:var(--amber);border-bottom:1px solid var(--amber)">+7 923 275-67-72</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="where" style="padding-bottom:0">
+  <div class="book-in" style="grid-template-columns:1fr 1fr">
+    <div>
+      <div class="lbl rv">Адрес</div>
+      <h2 class="rv d1">Забегайте</h2>
+      <ul class="hours rv d2">
+        <li><span>Адрес</span><span>Тимирязева, 1Б</span></li>
+        <li><span>Телефон</span><span><a href="tel:+79232756772" style="border-bottom:1px solid var(--amber)">+7 923 275-67-72</a></span></li>
+        <li><span>Мессенджер</span><span><a href="https://vk.com/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--amber)">ВКонтакте</a></span></li>
+        <li><span>Зерно</span><span>Самовывоз и доставка</span></li>
+      </ul>
+    </div>
+    <div class="rv d2">
+      <div style="border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3vw,36px);background:var(--bg2)">
+        <h3 style="font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.15">Хотите стол у окна?</h3>
+        <p style="margin-top:12px;color:var(--muted);font-size:15px">По выходным бывает людно. В будни до 11 — почти всегда свободно.</p>
+        <a class="btn btn-line" href="#book" style="margin-top:22px">Забронировать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contacts">
+  <div class="final-bg">
+    <img src="img/pour.jpg" alt="Кофейня Двенадцать" width="1400" height="933" loading="lazy">
+  </div>
+  <div class="final-in">
+    <h2 class="rv">До встречи <em>утром</em></h2>
+    <p class="rv d1">Открываемся в 7:00. Первые пятнадцать минут — самые тихие.</p>
+    <div class="final-acts rv d2">
+      <a class="btn btn-fill" href="tel:+79232756772">Позвонить</a>
+      <a class="btn btn-line" href="https://vk.com/" target="_blank" rel="noopener">ВКонтакте</a>
+      <a class="btn btn-line" href="#menu">Меню</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <b>Двенадцать</b>
+  <span>кофейня · Красноярск, Тимирязева 1Б</span>
+  <span>демо-макет · студия VLP</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var items=[].slice.call(document.querySelectorAll('.rv'));
+  function reveal(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=items.length-1;i>=0;i--){
+      var r=items[i].getBoundingClientRect();
+      if(r.top<vh*0.9&&r.bottom>0){items[i].classList.add('in');items.splice(i,1);}
+    }
+  }
+  var nav=document.getElementById('nav');
+  function onScroll(){if(nav)nav.classList.toggle('on',window.scrollY>40);reveal();}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+  setTimeout(reveal,120);
+
+  var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+  if(burger&&links){
+    burger.addEventListener('click',function(){
+      var open=burger.getAttribute('aria-expanded')==='true';
+      burger.setAttribute('aria-expanded',open?'false':'true');
+      links.classList.toggle('open',!open);
+    });
+    links.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  var form=document.getElementById('bookForm'),thanks=document.getElementById('thanks');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      form.classList.add('off');
+      thanks.classList.add('on');
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');obs.unobserve(en.target);}
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){obs.observe(el);});
+  }
+})();
+</script>
 </body>
 </html>
