@@ -269,6 +269,12 @@ h2 em{font-style:italic;color:var(--amber)}
   .lu-hint{display:none;}
 }
 </style>
+
+<style id="uq-cafe-css">
+.uq-cup{position:fixed;right:16px;bottom:16px;z-index:60;width:54px;pointer-events:none;color:#F3ECE1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.uq-cup svg{display:block;width:100%;height:auto}
+.uq-cup__fill{fill:#E39B3D}
+</style>
 </head>
 <body>
 
@@ -607,6 +613,28 @@ h2 em{font-style:italic;color:var(--amber)}
   window.addEventListener('scroll', function(){ window.requestAnimationFrame(onProg); }, { passive: true });
   window.addEventListener('resize', onProg);
   onProg();
+})();
+</script>
+
+<script id="uq-cafe-js">
+(function(){
+  var d = document.documentElement;
+  var box = document.createElement('div');
+  box.className = 'uq-cup';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<svg viewBox="0 0 64 78"><defs><clipPath id="uqCupClip"><path d="M8 22 h44 v26 a16 16 0 0 1 -16 16 h-12 a16 16 0 0 1 -16 -16 z"/></clipPath></defs><path d="M8 22 h44 v26 a16 16 0 0 1 -16 16 h-12 a16 16 0 0 1 -16 -16 z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M52 27 h5 a7 7 0 0 1 0 14 h-5" fill="none" stroke="currentColor" stroke-width="2"/><rect class="uq-cup__fill" x="8" y="66" width="44" height="0" clip-path="url(#uqCupClip)"/></svg>';
+  document.body.appendChild(box);
+  var rect = box.querySelector('.uq-cup__fill');
+  function upd(){
+    var max = d.scrollHeight - d.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, (window.pageYOffset || d.scrollTop) / max)) : 0;
+    var h = 44 * p;
+    rect.setAttribute('y', (66 - h).toFixed(2));
+    rect.setAttribute('height', h.toFixed(2));
+  }
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
 })();
 </script>
 </body>
